@@ -427,7 +427,7 @@
             android:name=".services.RefreshRecordingService"
             android:enabled="true"
             android:exported="true" />
-        </service> <!-- below fixes regression bugs with google play services where it crashes if play is not installed on a device -->
+        <!-- below fixes regression bugs with google play services where it crashes if play is not installed on a device -->
         <receiver
             android:name="com.google.android.gms.measurement.AppMeasurementReceiver"
             android:enabled="true"

@@ -572,6 +572,7 @@
         <item>30min</item>
         <item>1h</item>
         <item>2h</item>
+    </string-array>
 
     <!-- Bluetooth watchdog timer -->
     <string-array name="bluetooth_watchdog_timer_entries">
