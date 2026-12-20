@@ -22,9 +22,9 @@ import com.eveningoutpost.dexdrip.g5model.DexSessionKeeper;
 import com.eveningoutpost.dexdrip.models.UserError.Log;
 import com.eveningoutpost.dexdrip.R;
 import com.eveningoutpost.dexdrip.services.SyncService;
-import com.eveningoutpost.dexdrip.services.UiBasedCollector;
 import com.eveningoutpost.dexdrip.utilitymodels.Constants;
 import com.eveningoutpost.dexdrip.utilitymodels.Pref;
+import com.eveningoutpost.dexdrip.utilitymodels.PumpStatus;
 import com.eveningoutpost.dexdrip.utilitymodels.UndoRedo;
 import com.eveningoutpost.dexdrip.utilitymodels.UploaderQueue;
 import com.eveningoutpost.dexdrip.insulin.Insulin;
@@ -60,6 +60,8 @@ import static com.eveningoutpost.dexdrip.utilitymodels.Constants.HOUR_IN_MS;
 import static com.eveningoutpost.dexdrip.utilitymodels.Constants.MINUTE_IN_MS;
 import static java.lang.StrictMath.abs;
 import static com.eveningoutpost.dexdrip.models.JoH.emptyString;
+
+import lombok.val;
 
 // TODO Switchable Carb models
 // TODO Linear array timeline optimization
@@ -322,7 +324,8 @@ public class Treatments extends Model {
         final long future_seconds = (timestamp - JoH.tsl()) / 1000;
         // if treatment more than 1 hour in the future
         if (future_seconds > (60 * 60)) {
-            JoH.static_toast_long("Refusing to create a treatement more than 1 hours in the future!");
+            JoH.static_toast_long(xdrip.gs(R.string.toast_treatment_more_than_one_hour_in_the_future));
+            UserError.Log.e(TAG, "Refusing to create a treatment more than 1 hour in the future!");
             return null;
         }
         // if treatment more than 3 minutes in the future
@@ -1387,9 +1390,8 @@ public class Treatments extends Model {
     }
 
     public static Double getCurrentIoBFromCompanionApp() {
-        Double iob = UiBasedCollector.getCurrentIoB();
-
-        return iob;
+        // UiBasedCollector reads IoB data from companion apps and saves it to PumpStatus.
+        return PumpStatus.getBolusIoB();
     }
 
     public static Double getCurrentIoBFromGraphCalculation() {
