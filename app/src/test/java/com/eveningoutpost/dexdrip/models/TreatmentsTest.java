@@ -121,7 +121,7 @@ public class TreatmentsTest extends RobolectricTestWithConfig {
 
         list.add(new InsulinInjection(insulins.get(0),1.2));
         list.add(new InsulinInjection(insulins.get(1),2.3));
-        Treatments thisTreatment = Treatments.create(1.0d, 1.2+2.3, list, time);
+        Treatments thisTreatment = Treatments.create(1.0d, null,1.2+2.3, list, time);
 
         // :: Read
         Treatments lastTreatment = Treatments.last();

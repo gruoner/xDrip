@@ -30,7 +30,6 @@ public class NightscoutCallbackTest extends RobolectricTestWithConfig {
         AtomicReference<Object> populatorArg = new AtomicReference<>();
         AtomicBoolean populateCalled = new AtomicBoolean(false);
         Session session = new Session() {
-            @Override
             public void populate(Object obj) {
                 populateCalled.set(true);
             }
@@ -51,7 +50,6 @@ public class NightscoutCallbackTest extends RobolectricTestWithConfig {
         // :: Setup
         AtomicBoolean populateCalled = new AtomicBoolean(false);
         Session session = new Session() {
-            @Override
             public void populate(Object obj) {
                 populateCalled.set(true);
             }
